@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DamageAndHealAttack" format=3 uid="uid://x1vs54f7goc1"]
+
+[ext_resource type="Script" uid="uid://b0sp7166y6ux8" path="res://combat_scene/characters/enemies/enemy_attacks/damage_and_heal.gd" id="1_po2m1"]
+[ext_resource type="Texture2D" uid="uid://dyxjp434lm33l" path="res://assets/attack_icons/heal_and_attack.png" id="2_140bq"]
+
+[resource]
+script = ExtResource("1_po2m1")
+damage_amount = 6
+heal_amount = 6
+texture = ExtResource("2_140bq")
+display_number = 6
+metadata/_custom_type_script = "uid://b0sp7166y6ux8"

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://nq428brkmnmc"]
+
+[ext_resource type="Script" uid="uid://dc2l1v3hv3f3a" path="res://combat_scene/characters/enemies/enemy.gd" id="1_o7yl5"]
+[ext_resource type="Script" uid="uid://gi5a2wkwq563" path="res://combat_scene/characters/enemies/enemy_attacks/base_enemy_attack.gd" id="2_x1bbs"]
+[ext_resource type="Resource" uid="uid://c0uya7k6pvp1p" path="res://combat_scene/characters/enemies/winged/winged_damage.tres" id="3_wrepy"]
+[ext_resource type="Resource" uid="uid://541gkums07bo" path="res://combat_scene/characters/enemies/winged/winged_damage_and_dex.tres" id="4_rhi2t"]
+[ext_resource type="Resource" uid="uid://d4hv3fcm22xi6" path="res://combat_scene/characters/enemies/winged/winged_shield.tres" id="5_lrut3"]
+[ext_resource type="Texture2D" uid="uid://pt2rchnbost4" path="res://assets/monsters/eye.png" id="6_78c2e"]
+
+[node name="Enemy1" type="Node2D" unique_id=840233134 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_o7yl5")
+attack_list = Array[ExtResource("2_x1bbs")]([ExtResource("3_wrepy"), ExtResource("4_rhi2t"), ExtResource("5_lrut3")])
+max_hp = 80
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1773338819]
+texture = ExtResource("6_78c2e")

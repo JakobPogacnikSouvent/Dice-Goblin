@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DamageAttack" format=3 uid="uid://c0uya7k6pvp1p"]
+
+[ext_resource type="Script" uid="uid://dq1x4df84gru6" path="res://combat_scene/characters/enemies/enemy_attacks/damage_attack.gd" id="1_dv3jk"]
+[ext_resource type="Texture2D" uid="uid://dyp7dinihrqcg" path="res://assets/attack_icons/attack.png" id="2_fokaw"]
+
+[resource]
+script = ExtResource("1_dv3jk")
+damage_amount = 10
+texture = ExtResource("2_fokaw")
+display_number = 10
+metadata/_custom_type_script = "uid://dq1x4df84gru6"

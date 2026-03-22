@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dcalu84auttj6"]
+
+[ext_resource type="PackedScene" uid="uid://dluvc746xco0w" path="res://combat_scene/dice/d6.tscn" id="1_i2tw8"]
+[ext_resource type="Script" uid="uid://cilexbuo18dgx" path="res://testing/dice_testing.gd" id="1_w3q15"]
+[ext_resource type="PackedScene" uid="uid://cnkg0s8j88rba" path="res://combat_scene/actions/steal/steal_1.tscn" id="3_4m6xx"]
+[ext_resource type="PackedScene" uid="uid://wuu0xrf0c63e" path="res://combat_scene/dice/d4.tscn" id="4_m6fbf"]
+
+[node name="DiceTesting" type="Node2D" unique_id=1740401867]
+script = ExtResource("1_w3q15")
+
+[node name="Button" type="Button" parent="." unique_id=218417085]
+offset_left = 210.0
+offset_top = 387.0
+offset_right = 283.0
+offset_bottom = 418.0
+text = "Roll dice"
+
+[node name="Template" parent="." unique_id=546430219 instance=ExtResource("3_4m6xx")]
+position = Vector2(797, 296)
+
+[node name="D6" parent="." unique_id=464614704 instance=ExtResource("1_i2tw8")]
+position = Vector2(305, 247)
+
+[node name="D4" parent="." unique_id=1313592751 instance=ExtResource("4_m6fbf")]
+position = Vector2(157, 255)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

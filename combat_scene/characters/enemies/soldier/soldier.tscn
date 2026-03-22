@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://croa4vgu1anv0"]
+
+[ext_resource type="Script" uid="uid://dc2l1v3hv3f3a" path="res://combat_scene/characters/enemies/enemy.gd" id="1_co0un"]
+[ext_resource type="Script" uid="uid://gi5a2wkwq563" path="res://combat_scene/characters/enemies/enemy_attacks/base_enemy_attack.gd" id="2_nw7ke"]
+[ext_resource type="Resource" uid="uid://c2jtg6fqxrrdx" path="res://combat_scene/characters/enemies/soldier/soldier_damage.tres" id="3_aerqg"]
+[ext_resource type="Resource" uid="uid://cyfbpxogs4txy" path="res://combat_scene/characters/enemies/soldier/soldier_shield.tres" id="4_2brky"]
+[ext_resource type="Texture2D" uid="uid://51gc1oqacrd4" path="res://assets/monsters/cube_warrior.png" id="4_o10aj"]
+[ext_resource type="Resource" uid="uid://b3ct7wouijewk" path="res://combat_scene/characters/enemies/soldier/soldier_shield_and_damage.tres" id="5_itt2y"]
+
+[node name="Enemy1" type="Node2D" unique_id=840233134 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_co0un")
+attack_list = Array[ExtResource("2_nw7ke")]([ExtResource("3_aerqg"), ExtResource("4_2brky"), ExtResource("5_itt2y")])
+max_hp = 30
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1773338819]
+position = Vector2(-10, 13)
+texture = ExtResource("4_o10aj")

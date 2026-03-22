@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://tldkraogf11n"]
+
+[ext_resource type="Texture2D" uid="uid://dwne28jv5fba2" path="res://assets/UI/enemy_hp_bar_overlay_bot.png" id="1_2no00"]
+[ext_resource type="Texture2D" uid="uid://xad5r0xg60sr" path="res://assets/UI/enemy_hp_bar_overlay.png" id="2_xwqal"]
+[ext_resource type="Texture2D" uid="uid://cneuax1vhafqo" path="res://assets/UI/enemy_hp_bar_overlay_top.png" id="3_hyn2b"]
+[ext_resource type="Script" uid="uid://mu7namqbrj4d" path="res://combat_scene/hp_bar/hp_bar.gd" id="4_rxk6k"]
+[ext_resource type="Texture2D" uid="uid://bh88p4wyoe3sc" path="res://assets/UI/enemy_shield_bar_overlay_bot.png" id="5_hyn2b"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="5_rxk6k"]
+[ext_resource type="Texture2D" uid="uid://d0odvt3bgvxtg" path="res://assets/UI/enemy_shield_bar_overlay.png" id="6_rxk6k"]
+[ext_resource type="Texture2D" uid="uid://bgu5g1emywoxs" path="res://assets/attack_icons/dex.png" id="8_x0ln1"]
+[ext_resource type="Texture2D" uid="uid://wt5si6jfejgq" path="res://assets/attack_icons/rage.png" id="9_sdgi8"]
+
+[node name="Control" type="Control" unique_id=661742613 node_paths=PackedStringArray("dex_indicator", "rage_indicator")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_rxk6k")
+dex_indicator = NodePath("Dex")
+rage_indicator = NodePath("Rage")
+
+[node name="HPProgressBar" type="TextureProgressBar" parent="." unique_id=2133145965]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+value = 10.0
+fill_mode = 1
+texture_under = ExtResource("1_2no00")
+texture_over = ExtResource("2_xwqal")
+texture_progress = ExtResource("3_hyn2b")
+
+[node name="Label" type="Label" parent="HPProgressBar" unique_id=1283801835]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 23.0
+offset_right = 262.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("5_rxk6k")
+theme_override_font_sizes/font_size = 32
+text = "20"
+
+[node name="ShieldProgressBar2" type="TextureProgressBar" parent="." unique_id=131867243]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+value = 10.0
+texture_under = ExtResource("5_hyn2b")
+texture_over = ExtResource("6_rxk6k")
+
+[node name="Label" type="Label" parent="ShieldProgressBar2" unique_id=820602223]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 22.0
+offset_right = 257.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("5_rxk6k")
+theme_override_font_sizes/font_size = 32
+text = "20"
+
+[node name="Dex" type="TextureRect" parent="." unique_id=1034060897]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -1.0
+offset_right = 78.0
+offset_bottom = 69.0
+texture = ExtResource("8_x0ln1")
+
+[node name="Label" type="Label" parent="Dex" unique_id=1052329277]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 23.0
+offset_right = 68.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("5_rxk6k")
+theme_override_font_sizes/font_size = 32
+text = "5"
+
+[node name="Rage" type="TextureRect" parent="." unique_id=1645600812]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -1.0
+offset_right = 78.0
+offset_bottom = 69.0
+texture = ExtResource("9_sdgi8")
+
+[node name="Label" type="Label" parent="Rage" unique_id=1078167892]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 25.0
+offset_right = 60.0
+offset_bottom = 57.0
+theme_override_fonts/font = ExtResource("5_rxk6k")
+theme_override_font_sizes/font_size = 32
+text = "5"

@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://bi80pf27ej88c"]
+
+[node name="DraggableComponent" type="Area2D" unique_id=284583620]

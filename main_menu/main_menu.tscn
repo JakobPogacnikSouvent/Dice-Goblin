@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dvbt88m7a4wh8"]
+
+[ext_resource type="Script" uid="uid://dg0io863ejyyg" path="res://main_menu/main_menu.gd" id="1_oa53l"]
+[ext_resource type="Texture2D" uid="uid://dgs4nfiu7tvyx" path="res://assets/button/button_dark.png" id="2_3f7m4"]
+[ext_resource type="Texture2D" uid="uid://tebghkm22ey7" path="res://assets/button/button_light.png" id="3_6tl50"]
+[ext_resource type="PackedScene" uid="uid://bukfbgp44hx5u" path="res://combat_scene/torch/torch.tscn" id="4_6at21"]
+[ext_resource type="Texture2D" uid="uid://b8d7ctb0s7frk" path="res://assets/player/player.png" id="4_ia84y"]
+[ext_resource type="Texture2D" uid="uid://c4cgi3i8qww70" path="res://assets/button/button_med.png" id="4_t6bnd"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="5_ia84y"]
+[ext_resource type="Texture2D" uid="uid://cv0irl3je5434" path="res://assets/UI/title.png" id="6_6tl50"]
+[ext_resource type="Script" uid="uid://clmimgbuaroj8" path="res://components/sprite_pulse.gd" id="6_mvfl2"]
+[ext_resource type="Texture2D" uid="uid://xhhbxfbhfiam" path="res://assets/UI/background.png" id="6_t6bnd"]
+[ext_resource type="Script" uid="uid://dtfttrfeogkk7" path="res://components/button_hover.gd" id="9_og6xe"]
+[ext_resource type="AudioStream" uid="uid://oatj3xslajwf" path="res://assets/music/djartmusic-the-world-of-8-bit-games-301273.mp3" id="12_kwfav"]
+[ext_resource type="Script" uid="uid://1jyk6obup1m" path="res://components/music_fade_component.gd" id="14_kwfav"]
+
+[node name="MainMenu" type="Node2D" unique_id=194086049]
+script = ExtResource("1_oa53l")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1259389928]
+position = Vector2(576, 325)
+texture = ExtResource("6_t6bnd")
+
+[node name="Torch" parent="." unique_id=1143286429 instance=ExtResource("4_6at21")]
+position = Vector2(1014, 144)
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=714630254]
+position = Vector2(152, 183)
+texture = ExtResource("4_ia84y")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1940477592]
+position = Vector2(576, 324)
+texture = ExtResource("6_6tl50")
+script = ExtResource("6_mvfl2")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1973916541]
+offset_left = 355.0
+offset_top = 441.0
+offset_right = 554.0
+offset_bottom = 516.0
+texture_normal = ExtResource("2_3f7m4")
+texture_pressed = ExtResource("3_6tl50")
+texture_hover = ExtResource("4_t6bnd")
+script = ExtResource("9_og6xe")
+
+[node name="Label" type="Label" parent="TextureButton" unique_id=899200854]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 20.0
+offset_right = 193.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ia84y")
+theme_override_font_sizes/font_size = 40
+text = "Play"
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=89221013]
+offset_left = 611.0
+offset_top = 442.0
+offset_right = 810.0
+offset_bottom = 517.0
+texture_normal = ExtResource("2_3f7m4")
+texture_pressed = ExtResource("3_6tl50")
+texture_hover = ExtResource("4_t6bnd")
+script = ExtResource("9_og6xe")
+
+[node name="Label" type="Label" parent="TextureButton2" unique_id=832708361]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 23.0
+offset_right = 178.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_ia84y")
+theme_override_font_sizes/font_size = 40
+text = "Tutorial"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1920764374]
+process_mode = 3
+stream = ExtResource("12_kwfav")
+bus = &"Music/Fade"
+script = ExtResource("14_kwfav")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_2_pressed"]

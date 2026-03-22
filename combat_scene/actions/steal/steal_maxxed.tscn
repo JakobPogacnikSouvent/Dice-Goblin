@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ci8s4lsjl0w5r"]
+
+[ext_resource type="Texture2D" uid="uid://co0asjk1be65e" path="res://assets/attacks/Attack1.png" id="2_sxst8"]
+[ext_resource type="FontFile" uid="uid://u3l0kh7nycd6" path="res://assets/fonts/WalterTurncoat-Regular.ttf" id="3_7isb7"]
+
+[node name="Steal" type="Node2D" unique_id=546430219]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1282890378]
+modulate = Color(0.62, 0.62, 0.62, 1)
+texture = ExtResource("2_sxst8")
+
+[node name="Label" type="Label" parent="." unique_id=2070160270]
+offset_left = -88.0
+offset_top = -21.0
+offset_right = 179.0
+offset_bottom = 72.0
+theme_override_fonts/font = ExtResource("3_7isb7")
+theme_override_font_sizes/font_size = 32
+text = "Steal MAX"

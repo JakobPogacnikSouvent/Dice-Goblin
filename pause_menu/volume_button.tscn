@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://buny44o6woidh"]
+
+[ext_resource type="Script" uid="uid://bgq23j7npcdg3" path="res://pause_menu/volume_button.gd" id="1_naqnc"]
+[ext_resource type="Texture2D" uid="uid://dms1vg4hmahpw" path="res://assets/dice/d20.png" id="2_8uwm2"]
+[ext_resource type="Texture2D" uid="uid://dijmdft5oauu8" path="res://assets/dice/numbers/10.png" id="3_naqnc"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="4_1q3tl"]
+[ext_resource type="Texture2D" uid="uid://cnkw7s10ii3u3" path="res://assets/UI/button_small_dark.png" id="5_qck4l"]
+[ext_resource type="Texture2D" uid="uid://cx5hsld8i6jdb" path="res://assets/UI/button_small_light.png" id="6_3ipe8"]
+[ext_resource type="Texture2D" uid="uid://dyfbr6n2hb5o3" path="res://assets/UI/button_small_med.png" id="7_14xfk"]
+[ext_resource type="Script" uid="uid://dtfttrfeogkk7" path="res://components/button_hover.gd" id="7_qck4l"]
+
+[node name="VolumeButton" type="Control" unique_id=999507281]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_naqnc")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1235355681]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_8uwm2")
+
+[node name="Number" type="TextureRect" parent="." unique_id=1882902951]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_naqnc")
+
+[node name="Plus" type="TextureButton" parent="." unique_id=715662034]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 15.0
+offset_right = 131.0
+offset_bottom = 56.0
+texture_normal = ExtResource("5_qck4l")
+texture_pressed = ExtResource("6_3ipe8")
+texture_hover = ExtResource("7_14xfk")
+script = ExtResource("7_qck4l")
+
+[node name="Label" type="Label" parent="Plus" unique_id=1330116543]
+layout_mode = 0
+offset_left = 12.0
+offset_right = 52.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_1q3tl")
+theme_override_font_sizes/font_size = 50
+text = "+"
+
+[node name="Minus" type="TextureButton" parent="." unique_id=1061702548]
+layout_mode = 0
+offset_left = -52.0
+offset_top = 14.0
+offset_right = -5.0
+offset_bottom = 55.0
+texture_normal = ExtResource("5_qck4l")
+texture_pressed = ExtResource("6_3ipe8")
+texture_hover = ExtResource("7_14xfk")
+script = ExtResource("7_qck4l")
+
+[node name="Label" type="Label" parent="Minus" unique_id=420081329]
+layout_mode = 0
+offset_left = 12.0
+offset_right = 52.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_1q3tl")
+theme_override_font_sizes/font_size = 50
+text = "-"
+
+[connection signal="pressed" from="Plus" to="." method="_on_plus_pressed"]
+[connection signal="pressed" from="Minus" to="." method="_on_minus_pressed"]

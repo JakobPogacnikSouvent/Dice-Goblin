@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShieldAndHealAttack" format=3 uid="uid://s61amsmqxg3q"]
+
+[ext_resource type="Script" uid="uid://c507gkqoh8vnn" path="res://combat_scene/characters/enemies/enemy_attacks/shield_and_heal.gd" id="1_pgnuu"]
+[ext_resource type="Texture2D" uid="uid://drde0e5ge54p0" path="res://assets/attack_icons/heal_and_shield.png" id="2_jx1al"]
+
+[resource]
+script = ExtResource("1_pgnuu")
+shield_amount = 10
+heal_amount = 10
+texture = ExtResource("2_jx1al")
+display_number = 10
+metadata/_custom_type_script = "uid://c507gkqoh8vnn"

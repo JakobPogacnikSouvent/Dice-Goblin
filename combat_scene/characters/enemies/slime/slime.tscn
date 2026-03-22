@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bm0bc4ligta2v"]
+
+[ext_resource type="Script" uid="uid://dc2l1v3hv3f3a" path="res://combat_scene/characters/enemies/enemy.gd" id="1_25bof"]
+[ext_resource type="Script" uid="uid://gi5a2wkwq563" path="res://combat_scene/characters/enemies/enemy_attacks/base_enemy_attack.gd" id="2_64alg"]
+[ext_resource type="Resource" uid="uid://b2j2g84e6whxu" path="res://combat_scene/characters/enemies/slime/slime_damage.tres" id="3_xl5oc"]
+[ext_resource type="Resource" uid="uid://x1vs54f7goc1" path="res://combat_scene/characters/enemies/slime/slime_damage_and_heal.tres" id="4_4nm75"]
+[ext_resource type="Texture2D" uid="uid://dagibwv2b48ok" path="res://assets/monsters/slime.png" id="4_avrej"]
+[ext_resource type="Resource" uid="uid://dpff2r13jket" path="res://combat_scene/characters/enemies/slime/slime_shield.tres" id="5_eabug"]
+[ext_resource type="Resource" uid="uid://s61amsmqxg3q" path="res://combat_scene/characters/enemies/slime/slime_shield_and_heal.tres" id="6_rolq1"]
+
+[node name="Enemy1" type="Node2D" unique_id=840233134 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_25bof")
+attack_list = Array[ExtResource("2_64alg")]([ExtResource("3_xl5oc"), ExtResource("4_4nm75"), ExtResource("5_eabug"), ExtResource("6_rolq1")])
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1773338819]
+texture = ExtResource("4_avrej")

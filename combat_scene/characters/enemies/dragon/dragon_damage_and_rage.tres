@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DamageAndRageAttack" format=3 uid="uid://bj3jnjj822fvc"]
+
+[ext_resource type="Script" uid="uid://ot863um5rwd3" path="res://combat_scene/characters/enemies/enemy_attacks/damage_and_rage_attack.gd" id="1_abuau"]
+[ext_resource type="Texture2D" uid="uid://bu24k16duywx3" path="res://assets/attack_icons/attack_and_rage.png" id="2_d0mqo"]
+
+[resource]
+script = ExtResource("1_abuau")
+damage_amount = 5
+rage_amount = 15
+texture = ExtResource("2_d0mqo")
+display_number = 5
+metadata/_custom_type_script = "uid://ot863um5rwd3"

@@ -1,0 +1,42 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="gwj91"
+run/main_scene="uid://dvbt88m7a4wh8"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://51ibtq21oj6g"
+
+[autoload]
+
+SceneFader="*uid://cnoyaa7vn0tn6"
+GameData="*uid://ditfm57adgky"
+PauseMenu="*uid://dobnfa5fpuoxn"
+
+[file_customization]
+
+folder_colors={
+"res://assets/": "yellow",
+"res://pause_menu/": "green",
+"res://testing/": "red"
+}
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"

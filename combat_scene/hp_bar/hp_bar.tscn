@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://cqxwc2hlffqgl"]
+
+[ext_resource type="Texture2D" uid="uid://difvy3udjup5s" path="res://assets/UI/hp_bar_bot.png" id="1_4u0hd"]
+[ext_resource type="Texture2D" uid="uid://b1dbhfr5w7k8u" path="res://assets/UI/hp_bar_outline.png" id="2_f8p4u"]
+[ext_resource type="Texture2D" uid="uid://wf46x65s88km" path="res://assets/UI/hp_bar_top.png" id="3_bsoho"]
+[ext_resource type="Texture2D" uid="uid://bsayj50lp7qbp" path="res://assets/UI/player_shield_bar_overlay_bot.png" id="4_f8p4u"]
+[ext_resource type="Script" uid="uid://mu7namqbrj4d" path="res://combat_scene/hp_bar/hp_bar.gd" id="4_onp7l"]
+[ext_resource type="Texture2D" uid="uid://c7lqs2dcaw6co" path="res://assets/UI/player_shield_bar_overlay.png" id="5_bsoho"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="5_onp7l"]
+[ext_resource type="Texture2D" uid="uid://c5xct7atvqe86" path="res://assets/attack_icons/unbreakable.png" id="8_ifyd6"]
+[ext_resource type="Texture2D" uid="uid://bgu5g1emywoxs" path="res://assets/attack_icons/dex.png" id="8_jyu6f"]
+[ext_resource type="Texture2D" uid="uid://wt5si6jfejgq" path="res://assets/attack_icons/rage.png" id="9_omew6"]
+[ext_resource type="Texture2D" uid="uid://cy62i115mc4pi" path="res://assets/attack_icons/berserk.png" id="10_6ul3i"]
+[ext_resource type="Texture2D" uid="uid://bb2h7g7vs8471" path="res://assets/attack_icons/immovable.png" id="11_kqdnx"]
+[ext_resource type="Texture2D" uid="uid://6hwmbs5jqi7b" path="res://assets/attack_icons/steal.png" id="13_egxco"]
+
+[node name="Control" type="Control" unique_id=661742613 node_paths=PackedStringArray("dex_indicator", "rage_indicator", "berserk_indicator", "immovable_indicator", "unbreakable_indicator", "steal_indicator")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_onp7l")
+dex_indicator = NodePath("Dex")
+rage_indicator = NodePath("Rage")
+berserk_indicator = NodePath("Berserk")
+immovable_indicator = NodePath("Immovable")
+unbreakable_indicator = NodePath("ShieldProgressBar2/Unbreakable")
+steal_indicator = NodePath("Steal")
+
+[node name="HPProgressBar" type="TextureProgressBar" parent="." unique_id=2133145965]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+value = 10.0
+texture_under = ExtResource("1_4u0hd")
+texture_over = ExtResource("2_f8p4u")
+texture_progress = ExtResource("3_bsoho")
+
+[node name="Label" type="Label" parent="HPProgressBar" unique_id=1283801835]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 24.0
+offset_right = 74.0
+offset_bottom = 47.0
+theme_override_fonts/font = ExtResource("5_onp7l")
+theme_override_font_sizes/font_size = 32
+text = "20"
+
+[node name="ShieldProgressBar2" type="TextureProgressBar" parent="." unique_id=131867243]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+value = 10.0
+texture_under = ExtResource("4_f8p4u")
+texture_over = ExtResource("5_bsoho")
+
+[node name="Unbreakable" type="TextureRect" parent="ShieldProgressBar2" unique_id=974848892]
+visible = false
+layout_mode = 0
+offset_left = 9.0
+offset_top = 2.0
+offset_right = 79.0
+offset_bottom = 72.0
+texture = ExtResource("8_ifyd6")
+
+[node name="Label" type="Label" parent="ShieldProgressBar2" unique_id=820602223]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 22.0
+offset_right = 66.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("5_onp7l")
+theme_override_font_sizes/font_size = 32
+text = "20"
+
+[node name="Dex" type="TextureRect" parent="." unique_id=1540368866]
+layout_mode = 0
+offset_left = 199.0
+offset_top = -2.0
+offset_right = 269.0
+offset_bottom = 68.0
+texture = ExtResource("8_jyu6f")
+
+[node name="Label" type="Label" parent="Dex" unique_id=222258917]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 23.0
+offset_right = 68.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("5_onp7l")
+theme_override_font_sizes/font_size = 32
+text = "5"
+
+[node name="Rage" type="TextureRect" parent="." unique_id=545403010]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 4.0
+offset_right = 222.0
+offset_bottom = 74.0
+texture = ExtResource("9_omew6")
+
+[node name="Label" type="Label" parent="Rage" unique_id=380198686]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 22.0
+offset_right = 65.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("5_onp7l")
+theme_override_font_sizes/font_size = 32
+text = "5"
+
+[node name="Berserk" type="TextureRect" parent="." unique_id=867430360]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 3.0
+offset_right = 222.0
+offset_bottom = 73.0
+texture = ExtResource("10_6ul3i")
+
+[node name="Immovable" type="TextureRect" parent="." unique_id=874399216]
+layout_mode = 0
+offset_left = 205.0
+offset_top = -1.0
+offset_right = 275.0
+offset_bottom = 69.0
+texture = ExtResource("11_kqdnx")
+
+[node name="Steal" type="TextureRect" parent="." unique_id=1814915037]
+layout_mode = 0
+offset_left = 89.0
+offset_top = -1.0
+offset_right = 159.0
+offset_bottom = 69.0
+texture = ExtResource("13_egxco")
+
+[node name="Label" type="Label" parent="Steal" unique_id=1232461556]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 33.0
+offset_right = 69.0
+offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("5_onp7l")
+theme_override_font_sizes/font_size = 32
+text = "5"

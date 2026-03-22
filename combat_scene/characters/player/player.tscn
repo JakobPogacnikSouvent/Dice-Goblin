@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://7mogwung5hx8"]
+
+[ext_resource type="Script" uid="uid://cowferf8thwxs" path="res://combat_scene/characters/player/player.gd" id="1_sphav"]
+[ext_resource type="PackedScene" uid="uid://dluvc746xco0w" path="res://combat_scene/dice/d6.tscn" id="2_vh0t5"]
+[ext_resource type="PackedScene" uid="uid://wuu0xrf0c63e" path="res://combat_scene/dice/d4.tscn" id="3_s6ab6"]
+[ext_resource type="Script" uid="uid://yhdw3tao4rto" path="res://combat_scene/characters/player/dice_inventory.gd" id="4_76o52"]
+[ext_resource type="PackedScene" uid="uid://d3gbfe76noix4" path="res://combat_scene/dice/d12.tscn" id="4_vh0t5"]
+[ext_resource type="PackedScene" uid="uid://dyxrvv3gcvt1c" path="res://combat_scene/dice/d20.tscn" id="5_s6ab6"]
+[ext_resource type="Texture2D" uid="uid://b8d7ctb0s7frk" path="res://assets/player/player.png" id="7_s6ab6"]
+
+[sub_resource type="Resource" id="Resource_0y53g"]
+script = ExtResource("4_76o52")
+equipped_dice = Array[PackedScene]([ExtResource("2_vh0t5"), ExtResource("3_s6ab6"), ExtResource("4_vh0t5"), ExtResource("5_s6ab6")])
+metadata/_custom_type_script = "uid://yhdw3tao4rto"
+
+[node name="Player" type="Node2D" unique_id=1595009658 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_sphav")
+dice_inventory = SubResource("Resource_0y53g")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=738947789]
+texture = ExtResource("7_s6ab6")

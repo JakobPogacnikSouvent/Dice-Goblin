@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dauojtt7tw2lm"]
+
+[ext_resource type="Script" uid="uid://mw0b1n771bef" path="res://combat_scene/characters/health_bar/health_bar.gd" id="1_v26up"]
+
+[node name="ProgressBar" type="ProgressBar" unique_id=1742442716]
+offset_left = -116.0
+offset_top = 93.0
+offset_right = 119.0
+offset_bottom = 120.0
+script = ExtResource("1_v26up")

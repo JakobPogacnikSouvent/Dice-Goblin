@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://d3gbfe76noix4"]
+
+[ext_resource type="Script" uid="uid://dgbf35jyqw6yv" path="res://combat_scene/dice/dice.gd" id="1_bxim4"]
+[ext_resource type="Script" uid="uid://cygn204kgaq68" path="res://combat_scene/dice/dice_component.gd" id="1_wdqp8"]
+[ext_resource type="Texture2D" uid="uid://cn5thlm7hvg13" path="res://assets/dice/d12.png" id="2_3idpc"]
+[ext_resource type="Texture2D" uid="uid://wikmh5387qj8" path="res://assets/dice/numbers/1.png" id="3_xoelf"]
+[ext_resource type="Texture2D" uid="uid://cxtnfb35c7h4h" path="res://assets/dice/numbers/2.png" id="4_bxim4"]
+[ext_resource type="Texture2D" uid="uid://bbunp3dgkroel" path="res://assets/dice/numbers/3.png" id="5_w2dgm"]
+[ext_resource type="Texture2D" uid="uid://cvqcjkneqlpui" path="res://assets/dice/numbers/4.png" id="6_ww06h"]
+[ext_resource type="Texture2D" uid="uid://bvjb46ljbjt0l" path="res://assets/dice/numbers/5.png" id="7_rdy0d"]
+[ext_resource type="Texture2D" uid="uid://2fr4xrys4rxp" path="res://assets/dice/numbers/6.png" id="8_pkuvv"]
+[ext_resource type="Texture2D" uid="uid://bhdab086puxxa" path="res://assets/dice/numbers/7.png" id="9_jjj2h"]
+[ext_resource type="Texture2D" uid="uid://b4kl6ewyr5spw" path="res://assets/dice/numbers/8.png" id="10_eluoh"]
+[ext_resource type="Texture2D" uid="uid://b28kmdn7gw5y3" path="res://assets/dice/numbers/9.png" id="11_ctih8"]
+[ext_resource type="Texture2D" uid="uid://dijmdft5oauu8" path="res://assets/dice/numbers/10.png" id="12_qwtde"]
+[ext_resource type="Texture2D" uid="uid://dnoaslr6sd2jb" path="res://assets/dice/numbers/11.png" id="13_lwl4k"]
+[ext_resource type="Texture2D" uid="uid://ck8pjus04cpir" path="res://assets/dice/numbers/12.png" id="14_0jm8u"]
+[ext_resource type="Texture2D" uid="uid://g05d2ocv4iw3" path="res://assets/dice/numbers/13.png" id="15_vits6"]
+[ext_resource type="Texture2D" uid="uid://g0tbi73aoxfs" path="res://assets/dice/numbers/14.png" id="16_mj6wx"]
+[ext_resource type="Texture2D" uid="uid://cxff8bjhfs8vs" path="res://assets/dice/numbers/15.png" id="17_pal6p"]
+[ext_resource type="Texture2D" uid="uid://ctdryvvh50k0q" path="res://assets/dice/numbers/16.png" id="18_0d23n"]
+[ext_resource type="Texture2D" uid="uid://bqh7irnhb4fms" path="res://assets/dice/numbers/17.png" id="19_urql2"]
+[ext_resource type="Texture2D" uid="uid://c3xs4ek5q2uex" path="res://assets/dice/numbers/18.png" id="20_58qxg"]
+[ext_resource type="Texture2D" uid="uid://c0k21sl55w8px" path="res://assets/dice/numbers/19.png" id="21_7im1m"]
+[ext_resource type="Texture2D" uid="uid://uhtx3gr0wgys" path="res://assets/dice/numbers/20.png" id="22_b75hu"]
+[ext_resource type="Script" uid="uid://bnejrhe12f6lu" path="res://combat_scene/dice/number_sprite.gd" id="23_sa0a1"]
+[ext_resource type="Script" uid="uid://8bhc20eo1owv" path="res://combat_scene/dice/draggable.gd" id="24_xoelf"]
+[ext_resource type="Script" uid="uid://cwbl7empetg6w" path="res://components/hover_component.gd" id="26_w2dgm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8yf7q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xoelf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bxim4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_w2dgm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ww06h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rdy0d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pkuvv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jjj2h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_eluoh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ctih8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qwtde")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_lwl4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_0jm8u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_vits6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_mj6wx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_pal6p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_0d23n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_urql2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_58qxg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_7im1m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_b75hu")
+}],
+"loop": true,
+"name": &"dice_numbers",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bxim4"]
+radius = 38.052597
+
+[node name="D12" type="Node2D" unique_id=1313592751 node_paths=PackedStringArray("draggable_component", "dice_component")]
+script = ExtResource("1_bxim4")
+draggable_component = NodePath("Area2D")
+dice_component = NodePath("Dice")
+
+[node name="DiceSprite" type="Sprite2D" parent="." unique_id=1807610097]
+texture = ExtResource("2_3idpc")
+
+[node name="NumberSprite" type="AnimatedSprite2D" parent="." unique_id=2050676435 node_paths=PackedStringArray("dice_component")]
+sprite_frames = SubResource("SpriteFrames_8yf7q")
+animation = &"dice_numbers"
+script = ExtResource("23_sa0a1")
+dice_component = NodePath("../Dice")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=477034167 node_paths=PackedStringArray("draggable_node")]
+script = ExtResource("24_xoelf")
+draggable_node = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1817728797]
+shape = SubResource("CircleShape2D_bxim4")
+
+[node name="Dice" type="Node" parent="." unique_id=1753217654]
+script = ExtResource("1_wdqp8")
+dice_type = 12
+
+[node name="Node" type="Node" parent="." unique_id=213149991 node_paths=PackedStringArray("target_node", "hover_area")]
+script = ExtResource("26_w2dgm")
+target_node = NodePath("..")
+hover_area = NodePath("../Area2D")

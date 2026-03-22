@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cbri50p5waody"]
+
+[ext_resource type="Texture2D" uid="uid://dgs4nfiu7tvyx" path="res://assets/button/button_dark.png" id="1_7pwmv"]
+[ext_resource type="Script" uid="uid://bqu6k35ritfss" path="res://victory_screen/victory_screen.gd" id="1_wspgi"]
+[ext_resource type="Texture2D" uid="uid://tebghkm22ey7" path="res://assets/button/button_light.png" id="2_wspgi"]
+[ext_resource type="Texture2D" uid="uid://dqt6dvx2me4mb" path="res://assets/UI/victory_screen.png" id="2_x230n"]
+[ext_resource type="Texture2D" uid="uid://c4cgi3i8qww70" path="res://assets/button/button_med.png" id="3_x230n"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="4_vycl8"]
+[ext_resource type="Script" uid="uid://dtfttrfeogkk7" path="res://components/button_hover.gd" id="6_vycl8"]
+[ext_resource type="Texture2D" uid="uid://dw2ptmjxg0v17" path="res://assets/UI/victory_banner.png" id="8_h83kd"]
+[ext_resource type="Script" uid="uid://clmimgbuaroj8" path="res://components/sprite_pulse.gd" id="9_bfujy"]
+[ext_resource type="AudioStream" uid="uid://oatj3xslajwf" path="res://assets/music/djartmusic-the-world-of-8-bit-games-301273.mp3" id="10_4jguc"]
+[ext_resource type="Script" uid="uid://1jyk6obup1m" path="res://components/music_fade_component.gd" id="11_faof5"]
+
+[node name="VictoryScreen" type="Node2D" unique_id=1894991729]
+script = ExtResource("1_wspgi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=579398832]
+position = Vector2(576, 324)
+texture = ExtResource("2_x230n")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1664619058]
+offset_left = 469.0
+offset_top = 544.0
+offset_right = 668.0
+offset_bottom = 619.0
+texture_normal = ExtResource("1_7pwmv")
+texture_pressed = ExtResource("2_wspgi")
+texture_hover = ExtResource("3_x230n")
+script = ExtResource("6_vycl8")
+
+[node name="Label" type="Label" parent="TextureButton" unique_id=24129579]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 20.0
+offset_right = 182.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_vycl8")
+theme_override_font_sizes/font_size = 40
+text = "Finish"
+
+[node name="VictoryBanner" type="Sprite2D" parent="." unique_id=2136375202]
+position = Vector2(576, 406)
+texture = ExtResource("8_h83kd")
+script = ExtResource("9_bfujy")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1569357870]
+process_mode = 3
+stream = ExtResource("10_4jguc")
+bus = &"Music/Fade"
+script = ExtResource("11_faof5")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

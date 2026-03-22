@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cnoyaa7vn0tn6"]
+
+[ext_resource type="Script" uid="uid://rnj4etmtailn" path="res://main_menu/scene_fader/scene_fader.gd" id="1_y4wv5"]
+
+[node name="SceneFader" type="CanvasLayer" unique_id=560292131]
+script = ExtResource("1_y4wv5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=349205411]
+process_mode = 3
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true

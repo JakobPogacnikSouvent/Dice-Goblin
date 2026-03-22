@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShieldAttack" format=3 uid="uid://cyfbpxogs4txy"]
+
+[ext_resource type="Script" uid="uid://dogndu0ie7yam" path="res://combat_scene/characters/enemies/enemy_attacks/shield_attack.gd" id="1_7aibr"]
+[ext_resource type="Texture2D" uid="uid://cn5psch3n02hk" path="res://assets/attack_icons/shield.png" id="2_u6fm7"]
+
+[resource]
+script = ExtResource("1_7aibr")
+shield_amount = 6
+texture = ExtResource("2_u6fm7")
+display_number = 6
+metadata/_custom_type_script = "uid://dogndu0ie7yam"

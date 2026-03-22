@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c8vhl67iq8uu1"]
+
+[ext_resource type="Script" uid="uid://dx6v4c25v22ld" path="res://combat_scene/characters/enemies/enemy_attack_indicator.gd" id="1_bus6o"]
+[ext_resource type="Texture2D" uid="uid://dyxjp434lm33l" path="res://assets/attack_icons/heal_and_attack.png" id="2_nkf3i"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="3_kkhjs"]
+
+[node name="EnemyAttackIndicator" type="Node2D" unique_id=2038450103]
+script = ExtResource("1_bus6o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1508712296]
+texture = ExtResource("2_nkf3i")
+
+[node name="Label" type="Label" parent="." unique_id=1654961393]
+offset_left = -169.0
+offset_top = -12.0
+offset_right = -33.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("3_kkhjs")
+theme_override_font_sizes/font_size = 32
+text = "20"
+horizontal_alignment = 2

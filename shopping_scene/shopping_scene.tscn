@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bg0ryeylp3tyr"]
+
+[ext_resource type="Script" uid="uid://dn5s0lbmur4wj" path="res://shopping_scene/shopping_scene_manager.gd" id="1_p8jdl"]
+[ext_resource type="Texture2D" uid="uid://v83qn2j6gxrc" path="res://assets/UI/dice_tray.png" id="2_pvg14"]
+[ext_resource type="Texture2D" uid="uid://bhv6d0odtn8mk" path="res://assets/terrain/background.png" id="2_s1kto"]
+[ext_resource type="PackedScene" uid="uid://1p53vb38pnjm" path="res://shopping_scene/dice_upgrade_station/dice_upgrade_station.tscn" id="2_wn03s"]
+[ext_resource type="Script" uid="uid://bgfx4xjjx8ml0" path="res://combat_scene/dice_tray.gd" id="3_mrjfp"]
+[ext_resource type="PackedScene" uid="uid://cj208ct3fbc7o" path="res://shopping_scene/shopping_window.tscn" id="6_pvg14"]
+[ext_resource type="Script" uid="uid://cbjjdpke0mq20" path="res://combat_scene/money_label.gd" id="7_pvg14"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="9_no8hf"]
+[ext_resource type="PackedScene" uid="uid://cem8ytj11qdmb" path="res://shopping_scene/price_label.tscn" id="10_au48t"]
+[ext_resource type="Texture2D" uid="uid://b0hrrrjan7181" path="res://assets/player/player_resting.png" id="10_no8hf"]
+[ext_resource type="PackedScene" uid="uid://bukfbgp44hx5u" path="res://combat_scene/torch/torch.tscn" id="11_au48t"]
+[ext_resource type="Texture2D" uid="uid://dgs4nfiu7tvyx" path="res://assets/button/button_dark.png" id="12_6m61m"]
+[ext_resource type="Texture2D" uid="uid://tebghkm22ey7" path="res://assets/button/button_light.png" id="13_b2mcp"]
+[ext_resource type="Texture2D" uid="uid://c4cgi3i8qww70" path="res://assets/button/button_med.png" id="14_ssry3"]
+[ext_resource type="Script" uid="uid://dtfttrfeogkk7" path="res://components/button_hover.gd" id="15_b2mcp"]
+[ext_resource type="AudioStream" uid="uid://bmgfx24b0d0uj" path="res://assets/music/djartmusic-so-happy-with-my-8-bit-game-301275.mp3" id="16_wqwag"]
+[ext_resource type="Script" uid="uid://1jyk6obup1m" path="res://components/music_fade_component.gd" id="17_w50ky"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b2mcp"]
+
+[node name="ShoppingScene" type="Node2D" unique_id=1893457774 node_paths=PackedStringArray("steal_window", "attack_window", "shield_window", "reroll_window")]
+script = ExtResource("1_p8jdl")
+steal_window = NodePath("ShoppingWindow")
+attack_window = NodePath("ShoppingWindow2")
+shield_window = NodePath("ShoppingWindow3")
+reroll_window = NodePath("ShoppingWindow4")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1455348030]
+position = Vector2(576, 324)
+texture = ExtResource("2_s1kto")
+
+[node name="DiceTraySprite" type="Sprite2D" parent="." unique_id=1266044826]
+position = Vector2(576, 324)
+texture = ExtResource("2_pvg14")
+
+[node name="ShoppingWindow" parent="." unique_id=2042284600 node_paths=PackedStringArray("price_label", "dice_tray") instance=ExtResource("6_pvg14")]
+position = Vector2(156, 390)
+price_label = NodePath("../PriceLabel")
+selected_action = 1
+dice_tray = NodePath("../DiceTray")
+
+[node name="ShoppingWindow2" parent="." unique_id=66563101 node_paths=PackedStringArray("price_label", "dice_tray") instance=ExtResource("6_pvg14")]
+position = Vector2(423, 390)
+price_label = NodePath("../PriceLabel")
+dice_tray = NodePath("../DiceTray")
+
+[node name="ShoppingWindow3" parent="." unique_id=1391062961 node_paths=PackedStringArray("price_label", "dice_tray") instance=ExtResource("6_pvg14")]
+position = Vector2(712, 390)
+price_label = NodePath("../PriceLabel")
+selected_action = 2
+dice_tray = NodePath("../DiceTray")
+
+[node name="ShoppingWindow4" parent="." unique_id=231770600 node_paths=PackedStringArray("price_label", "dice_tray") instance=ExtResource("6_pvg14")]
+position = Vector2(988, 390)
+price_label = NodePath("../PriceLabel")
+selected_action = 3
+dice_tray = NodePath("../DiceTray")
+
+[node name="PlayerResting" type="Sprite2D" parent="." unique_id=845092723]
+position = Vector2(381, 183)
+texture = ExtResource("10_no8hf")
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=1023611806]
+offset_left = 526.0
+offset_top = 522.0
+offset_right = 596.0
+offset_bottom = 555.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_no8hf")
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_pvg14")
+
+[node name="DiceUpgradeStation" parent="." unique_id=775080883 node_paths=PackedStringArray("price_label") instance=ExtResource("2_wn03s")]
+position = Vector2(173, 603)
+price_label = NodePath("../PriceLabel")
+
+[node name="PriceLabel" parent="." unique_id=1771726582 instance=ExtResource("10_au48t")]
+offset_left = 518.0
+offset_top = 73.5
+offset_right = 518.0
+offset_bottom = 73.5
+
+[node name="Torch" parent="." unique_id=1143286429 instance=ExtResource("11_au48t")]
+position = Vector2(146, 139)
+
+[node name="Torch2" parent="." unique_id=759128331 instance=ExtResource("11_au48t")]
+position = Vector2(1018, 141)
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=605639144]
+offset_left = 878.0
+offset_top = 550.0
+offset_right = 1077.0
+offset_bottom = 625.0
+texture_normal = ExtResource("12_6m61m")
+texture_pressed = ExtResource("13_b2mcp")
+texture_hover = ExtResource("14_ssry3")
+script = ExtResource("15_b2mcp")
+
+[node name="Label" type="Label" parent="TextureButton" unique_id=1440067498]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 20.0
+offset_right = 173.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9_no8hf")
+theme_override_font_sizes/font_size = 40
+text = "Combat"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1263497771]
+sprite_frames = SubResource("SpriteFrames_b2mcp")
+
+[node name="DiceTray" type="Node2D" parent="." unique_id=97704346]
+script = ExtResource("3_mrjfp")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=769905681]
+process_mode = 3
+stream = ExtResource("16_wqwag")
+volume_db = -5.0
+bus = &"Music/Fade"
+script = ExtResource("17_w50ky")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_button_pressed"]

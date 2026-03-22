@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://qr26uh7kseq"]
+
+[ext_resource type="Script" uid="uid://dc2l1v3hv3f3a" path="res://combat_scene/characters/enemies/enemy.gd" id="1_2c6sj"]
+[ext_resource type="Script" uid="uid://gi5a2wkwq563" path="res://combat_scene/characters/enemies/enemy_attacks/base_enemy_attack.gd" id="2_delmn"]
+[ext_resource type="Resource" uid="uid://c1r5h1juqnmbj" path="res://combat_scene/characters/enemies/dragon/dragon_damage.tres" id="3_ad3r2"]
+[ext_resource type="Resource" uid="uid://d0a0fplbviojc" path="res://combat_scene/characters/enemies/dragon/dragon_damage_and_heal.tres" id="4_bfn84"]
+[ext_resource type="Texture2D" uid="uid://8djxgi36emjw" path="res://assets/monsters/dragon.png" id="4_yxi6x"]
+[ext_resource type="Resource" uid="uid://bj3jnjj822fvc" path="res://combat_scene/characters/enemies/dragon/dragon_damage_and_rage.tres" id="5_k741i"]
+
+[node name="Enemy1" type="Node2D" unique_id=840233134 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_2c6sj")
+attack_list = Array[ExtResource("2_delmn")]([ExtResource("3_ad3r2"), ExtResource("4_bfn84"), ExtResource("5_k741i")])
+max_hp = 100
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1773338819]
+position = Vector2(0, -5)
+texture = ExtResource("4_yxi6x")

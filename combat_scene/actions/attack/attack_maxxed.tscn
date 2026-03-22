@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bkvfu2u8wwetr"]
+
+[ext_resource type="Texture2D" uid="uid://bhydkfqy0bywv" path="res://assets/attacks/Attack2.png" id="2_icayu"]
+[ext_resource type="FontFile" uid="uid://u3l0kh7nycd6" path="res://assets/fonts/WalterTurncoat-Regular.ttf" id="3_l0xrk"]
+
+[node name="Attack" type="Node2D" unique_id=546430219]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1282890378]
+modulate = Color(0.56, 0.56, 0.56, 1)
+texture = ExtResource("2_icayu")
+
+[node name="Label" type="Label" parent="." unique_id=2070160270]
+offset_left = -86.0
+offset_top = -22.0
+offset_right = 108.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("3_l0xrk")
+theme_override_font_sizes/font_size = 32
+text = "Attack MAX"

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://1p53vb38pnjm"]
+
+[ext_resource type="Script" uid="uid://dhk0isde3w8qf" path="res://shopping_scene/dice_upgrade_station/dice_upgrade_station.gd" id="1_2b80n"]
+[ext_resource type="Texture2D" uid="uid://lyvx87agaf0m" path="res://assets/UI/upgrade_bag.png" id="2_3spds"]
+[ext_resource type="AudioStream" uid="uid://bwqi0s5x5tiqh" path="res://assets/sfx/powerUp.wav" id="3_h7kxb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3spds"]
+size = Vector2(249, 97)
+
+[node name="DiceUpgradeStation" type="Node2D" unique_id=775080883]
+script = ExtResource("1_2b80n")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1052587365]
+texture = ExtResource("2_3spds")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1142212345]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=826697797]
+position = Vector2(-1.5, 2.5)
+shape = SubResource("RectangleShape2D_3spds")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2017773112]
+stream = ExtResource("3_h7kxb")
+bus = &"SFX"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

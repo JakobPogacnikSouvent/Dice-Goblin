@@ -1,0 +1,210 @@
+[gd_scene format=3 uid="uid://dp7m116hyuedj"]
+
+[ext_resource type="Script" uid="uid://dyxfmqi1noam3" path="res://combat_scene/combat_manager.gd" id="1_clq6m"]
+[ext_resource type="Texture2D" uid="uid://v83qn2j6gxrc" path="res://assets/UI/dice_tray.png" id="3_clq6m"]
+[ext_resource type="PackedScene" uid="uid://cnkg0s8j88rba" path="res://combat_scene/actions/steal/steal_1.tscn" id="5_fhc3i"]
+[ext_resource type="PackedScene" uid="uid://7mogwung5hx8" path="res://combat_scene/characters/player/player.tscn" id="6_clq6m"]
+[ext_resource type="PackedScene" uid="uid://3iyine876n7w" path="res://combat_scene/actions/attack/attack_1.tscn" id="6_ly82m"]
+[ext_resource type="PackedScene" uid="uid://c44ok48q552nm" path="res://combat_scene/actions/shield/shield_1.tscn" id="7_0pmgj"]
+[ext_resource type="Script" uid="uid://drk7cconouid" path="res://combat_scene/action_loader.gd" id="7_clq6m"]
+[ext_resource type="Texture2D" uid="uid://bhv6d0odtn8mk" path="res://assets/terrain/background.png" id="8_6torv"]
+[ext_resource type="Script" uid="uid://bx182m4lbd47k" path="res://combat_scene/enemy_loader.gd" id="8_210py"]
+[ext_resource type="PackedScene" uid="uid://c7goa06ovvtc8" path="res://combat_scene/actions/reroll/reroll_1.tscn" id="8_toytv"]
+[ext_resource type="Script" uid="uid://cbjjdpke0mq20" path="res://combat_scene/money_label.gd" id="10_jevw3"]
+[ext_resource type="Script" uid="uid://bgfx4xjjx8ml0" path="res://combat_scene/dice_tray.gd" id="10_ryixp"]
+[ext_resource type="PackedScene" uid="uid://bukfbgp44hx5u" path="res://combat_scene/torch/torch.tscn" id="10_y4lcs"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="11_fhc3i"]
+[ext_resource type="PackedScene" uid="uid://cqxwc2hlffqgl" path="res://combat_scene/hp_bar/hp_bar.tscn" id="11_jevw3"]
+[ext_resource type="PackedScene" uid="uid://tldkraogf11n" path="res://combat_scene/hp_bar/enemy_hp_bar.tscn" id="12_y4lcs"]
+[ext_resource type="Texture2D" uid="uid://dgs4nfiu7tvyx" path="res://assets/button/button_dark.png" id="17_toytv"]
+[ext_resource type="Texture2D" uid="uid://tebghkm22ey7" path="res://assets/button/button_light.png" id="18_hfwp4"]
+[ext_resource type="Texture2D" uid="uid://c4cgi3i8qww70" path="res://assets/button/button_med.png" id="19_oghvc"]
+[ext_resource type="PackedScene" uid="uid://c8vhl67iq8uu1" path="res://combat_scene/characters/enemies/enemy_attack_indicator.tscn" id="20_hfwp4"]
+[ext_resource type="Script" uid="uid://dtfttrfeogkk7" path="res://components/button_hover.gd" id="20_oghvc"]
+[ext_resource type="Script" uid="uid://pl1cf6pc7fqf" path="res://combat_scene/pop_in_label.gd" id="22_bb68i"]
+[ext_resource type="AudioStream" uid="uid://pmxwulgctx8l" path="res://assets/music/djartmusic-the-return-of-the-8-bit-era-301292.mp3" id="23_oq66n"]
+[ext_resource type="Script" uid="uid://1jyk6obup1m" path="res://components/music_fade_component.gd" id="24_d7on1"]
+
+[node name="CombatScene" type="Node2D" unique_id=1078325834 node_paths=PackedStringArray("player", "dice_tray", "player_hp_bar", "enemy_hp_bar", "attack_indicator")]
+script = ExtResource("1_clq6m")
+player = NodePath("Player")
+dice_tray = NodePath("DiceTray")
+player_hp_bar = NodePath("PlayerHpBar")
+enemy_hp_bar = NodePath("EnemyHpBar")
+attack_indicator = NodePath("EnemyAttackIndicator")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=371356376]
+position = Vector2(576, 324)
+texture = ExtResource("8_6torv")
+
+[node name="DiceTraySprite" type="Sprite2D" parent="." unique_id=479041315]
+position = Vector2(576, 324)
+texture = ExtResource("3_clq6m")
+
+[node name="ActionLoader" type="Node2D" parent="." unique_id=353512194 node_paths=PackedStringArray("combat_manager")]
+position = Vector2(156, 390)
+script = ExtResource("7_clq6m")
+action_to_load = 1
+combat_manager = NodePath("..")
+
+[node name="Steal" parent="ActionLoader" unique_id=546430219 instance=ExtResource("5_fhc3i")]
+
+[node name="ActionLoader2" type="Node2D" parent="." unique_id=1321745339 node_paths=PackedStringArray("combat_manager")]
+position = Vector2(423, 390)
+script = ExtResource("7_clq6m")
+combat_manager = NodePath("..")
+
+[node name="Attack" parent="ActionLoader2" unique_id=1091015869 instance=ExtResource("6_ly82m")]
+
+[node name="ActionLoader3" type="Node2D" parent="." unique_id=1392814717 node_paths=PackedStringArray("combat_manager")]
+position = Vector2(712, 390)
+script = ExtResource("7_clq6m")
+action_to_load = 2
+combat_manager = NodePath("..")
+
+[node name="Shield" parent="ActionLoader3" unique_id=373863924 instance=ExtResource("7_0pmgj")]
+
+[node name="ActionLoader4" type="Node2D" parent="." unique_id=890357820 node_paths=PackedStringArray("combat_manager")]
+position = Vector2(988, 390)
+script = ExtResource("7_clq6m")
+action_to_load = 3
+combat_manager = NodePath("..")
+
+[node name="Reroll" parent="ActionLoader4" unique_id=269860733 instance=ExtResource("8_toytv")]
+
+[node name="Player" parent="." unique_id=1595009658 instance=ExtResource("6_clq6m")]
+position = Vector2(156, 181)
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=425660635]
+offset_left = 526.0
+offset_top = 522.0
+offset_right = 596.0
+offset_bottom = 555.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_fhc3i")
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_jevw3")
+
+[node name="EnemyLoader" type="Node2D" parent="." unique_id=576926118 node_paths=PackedStringArray("combat_manager")]
+position = Vector2(977, 173)
+script = ExtResource("8_210py")
+combat_manager = NodePath("..")
+
+[node name="Torch" parent="." unique_id=1143286429 instance=ExtResource("10_y4lcs")]
+position = Vector2(429, 148)
+
+[node name="Torch2" parent="." unique_id=1686263867 instance=ExtResource("10_y4lcs")]
+position = Vector2(714, 144)
+
+[node name="PlayerHpBar" parent="." unique_id=2133145965 instance=ExtResource("11_jevw3")]
+offset_left = 38.0
+offset_top = 19.0
+offset_right = 316.0
+offset_bottom = 95.0
+
+[node name="EnemyHpBar" parent="." unique_id=661742613 instance=ExtResource("12_y4lcs")]
+offset_left = 860.0
+offset_top = 13.0
+offset_right = 900.0
+offset_bottom = 53.0
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1662570853]
+offset_left = 878.0
+offset_top = 550.0
+offset_right = 1077.0
+offset_bottom = 625.0
+texture_normal = ExtResource("17_toytv")
+texture_pressed = ExtResource("18_hfwp4")
+texture_hover = ExtResource("19_oghvc")
+script = ExtResource("20_oghvc")
+
+[node name="Label" type="Label" parent="TextureButton" unique_id=1107938171]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 21.0
+offset_right = 178.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_fhc3i")
+theme_override_font_sizes/font_size = 35
+text = "End Turn"
+
+[node name="RestButton" type="TextureButton" parent="." unique_id=1656644147]
+offset_left = 878.0
+offset_top = 550.0
+offset_right = 1077.0
+offset_bottom = 625.0
+texture_normal = ExtResource("17_toytv")
+texture_pressed = ExtResource("18_hfwp4")
+texture_hover = ExtResource("19_oghvc")
+script = ExtResource("20_oghvc")
+
+[node name="Label" type="Label" parent="RestButton" unique_id=1306354792]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 21.0
+offset_right = 215.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_fhc3i")
+theme_override_font_sizes/font_size = 35
+text = "Rest"
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=1931222835]
+offset_left = 99.0
+offset_top = 542.0
+offset_right = 298.0
+offset_bottom = 617.0
+texture_normal = ExtResource("17_toytv")
+texture_pressed = ExtResource("18_hfwp4")
+texture_hover = ExtResource("19_oghvc")
+script = ExtResource("20_oghvc")
+
+[node name="Label" type="Label" parent="TextureButton2" unique_id=1553144451]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 20.0
+offset_right = 173.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_fhc3i")
+theme_override_font_sizes/font_size = 40
+text = "Escape"
+
+[node name="EnemyAttackIndicator" parent="." unique_id=2038450103 instance=ExtResource("20_hfwp4")]
+position = Vector2(819, 47)
+
+[node name="CountownTimer" type="TextureRect" parent="." unique_id=615276355]
+offset_left = 99.0
+offset_top = 542.0
+offset_right = 298.0
+offset_bottom = 617.0
+texture = ExtResource("17_toytv")
+
+[node name="Label2" type="Label" parent="CountownTimer" unique_id=1721818388]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 18.0
+offset_right = 226.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("11_fhc3i")
+theme_override_font_sizes/font_size = 40
+text = "3"
+script = ExtResource("22_bb68i")
+
+[node name="DiceTray" type="Node2D" parent="." unique_id=2125672620]
+script = ExtResource("10_ryixp")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=971414549]
+process_mode = 3
+stream = ExtResource("23_oq66n")
+bus = &"Music/Fade"
+script = ExtResource("24_d7on1")
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_end_turn_button_pressed"]
+[connection signal="pressed" from="RestButton" to="." method="_on_rest_button_pressed"]
+[connection signal="pressed" from="TextureButton2" to="." method="_on_button_2_pressed"]

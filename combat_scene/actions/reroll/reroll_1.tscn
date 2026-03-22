@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://c7goa06ovvtc8"]
+
+[ext_resource type="Script" uid="uid://rc3j8l6jsjk0" path="res://combat_scene/actions/reroll/reroll.gd" id="1_xna76"]
+[ext_resource type="Texture2D" uid="uid://b3gg0ktho4gk5" path="res://assets/attacks/Attack4.png" id="2_1qf2v"]
+[ext_resource type="Texture2D" uid="uid://cplgeg5hm2mne" path="res://assets/dice/d4-socket.png" id="4_pxlio"]
+[ext_resource type="Texture2D" uid="uid://bsniuckgs6cek" path="res://assets/dice/numbers/x.png" id="5_bb18w"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="6_pxlio"]
+[ext_resource type="AudioStream" uid="uid://tb8k8ew6n0s5" path="res://assets/sfx/explosion.wav" id="6_xna76"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvokl"]
+size = Vector2(221, 202)
+
+[sub_resource type="Curve" id="Curve_bbbxs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_aoyf2"]
+curve = SubResource("Curve_bbbxs")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tffqg"]
+lifetime_randomness = 0.33
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 40.0
+emission_ring_inner_radius = 30.0
+emission_ring_cone_angle = 90.0
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 70.0
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 400.0
+radial_accel_max = 400.0
+scale_min = 11.0
+scale_max = 11.0
+scale_curve = SubResource("CurveTexture_aoyf2")
+
+[node name="Reroll" type="Node2D" unique_id=546430219 node_paths=PackedStringArray("audio_player", "particles")]
+script = ExtResource("1_xna76")
+min_input_dice_type = 4
+level_up_price = 5
+level_up_dice_requirement = 4
+audio_player = NodePath("AudioStreamPlayer")
+particles = NodePath("GPUParticles2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1282890378]
+modulate = Color(0.5309893, 0.2903407, 0.17077297, 1)
+texture = ExtResource("2_1qf2v")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1964974340]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=934279706]
+position = Vector2(-7.5, 2)
+shape = SubResource("RectangleShape2D_cvokl")
+
+[node name="SocketSprite" type="Sprite2D" parent="." unique_id=842113838]
+position = Vector2(0, 75)
+texture = ExtResource("4_pxlio")
+
+[node name="NumberSprite" type="Sprite2D" parent="." unique_id=1294123678]
+position = Vector2(0, 75)
+texture = ExtResource("5_bb18w")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1618774789]
+stream = ExtResource("6_xna76")
+bus = &"SFX"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1190177572]
+position = Vector2(0, 75)
+emitting = false
+amount = 80
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_tffqg")
+
+[node name="Label2" type="Label" parent="." unique_id=1749033051]
+offset_left = -103.0
+offset_top = -43.0
+offset_right = 106.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_pxlio")
+theme_override_font_sizes/font_size = 48
+text = "Reroll (1)"

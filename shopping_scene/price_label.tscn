@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cem8ytj11qdmb"]
+
+[ext_resource type="Texture2D" uid="uid://b3xq0rssmle2c" path="res://assets/player/price_speech_bubble.png" id="1_blu6a"]
+[ext_resource type="Script" uid="uid://bm7yxgjgftwqu" path="res://shopping_scene/price_label.gd" id="1_oiarq"]
+[ext_resource type="FontFile" uid="uid://cclawaavxx68n" path="res://assets/fonts/Mogra-Regular.ttf" id="2_blu6a"]
+[ext_resource type="Texture2D" uid="uid://coibkwg1bk6e4" path="res://assets/UI/d4_upgrade_bubble.png" id="4_20wvk"]
+[ext_resource type="Texture2D" uid="uid://cd8nsgtfo5ud2" path="res://assets/UI/d6_upgrade_bubble.png" id="5_4ob2o"]
+[ext_resource type="Texture2D" uid="uid://b5ntq157nlnh" path="res://assets/UI/d8_upgrade_bubble.png" id="6_xosgt"]
+[ext_resource type="Texture2D" uid="uid://ckcv7hulprjnp" path="res://assets/UI/d10_upgrade_bubble.png" id="7_82tpb"]
+[ext_resource type="Texture2D" uid="uid://ds1gnfl6mr6mr" path="res://assets/UI/d12_upgrade_bubble.png" id="8_a1i7w"]
+[ext_resource type="Texture2D" uid="uid://ba4us2ek46m6f" path="res://assets/player/speech_bubble.png" id="9_4ob2o"]
+[ext_resource type="AudioStream" uid="uid://35jig1g7h5hu" path="res://assets/sfx/hitHurt.wav" id="10_xosgt"]
+
+[node name="PriceLabel" type="Control" unique_id=1771726582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -720.0
+offset_bottom = -523.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oiarq")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1229763368]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_blu6a")
+
+[node name="Label" type="Label" parent="." unique_id=1740740038]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 24.0
+offset_right = 323.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_blu6a")
+theme_override_font_sizes/font_size = 60
+text = "20"
+horizontal_alignment = 1
+
+[node name="D4" type="TextureRect" parent="." unique_id=758058219]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_20wvk")
+
+[node name="D6" type="TextureRect" parent="." unique_id=435695747]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("5_4ob2o")
+
+[node name="D8" type="TextureRect" parent="." unique_id=941068617]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("6_xosgt")
+
+[node name="D10" type="TextureRect" parent="." unique_id=929423199]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("7_82tpb")
+
+[node name="D12" type="TextureRect" parent="." unique_id=1040035241]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("8_a1i7w")
+
+[node name="max" type="TextureRect" parent="." unique_id=468923011]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_4ob2o")
+
+[node name="Label2" type="Label" parent="max" unique_id=2130148184]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 28.0
+offset_right = 350.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_blu6a")
+theme_override_font_sizes/font_size = 60
+text = "MAX"
+horizontal_alignment = 1
+
+[node name="PulseReset" type="Timer" parent="." unique_id=1920174555]
+wait_time = 1.6
+one_shot = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=354930784]
+stream = ExtResource("10_xosgt")
+volume_db = 10.0
+bus = &"SFX"
+
+[connection signal="timeout" from="PulseReset" to="." method="_on_pulse_reset_timeout"]
